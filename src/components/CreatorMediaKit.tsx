@@ -13,6 +13,8 @@ const DEFAULT_STATE: CreatorProfileState = {
   ig: "28.4K",
   tt: "64.2K",
   tg: "6.8K",
+  officialRb: true,
+  unp: "УНП по запросу",
   prices: Object.fromEntries(AD_FORMATS.map((f) => [f.id, f.price])),
 };
 
