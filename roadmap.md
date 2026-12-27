@@ -1,0 +1,14 @@
+# LashBook
+- [x] Restore CRM opening and verify LashBook title and year width.
+- [x] Date-specific schedules, client durations and communication channels.
+- [x] Seven-day free-slot text and confirmed Gemini booking proposals/reminders.
+- [x] Rule tests, browser flows and strict lint (21 tests passed).
+- [x] iPhone input sizing, safe areas and Home Screen metadata/icons.
+- [x] Mobile browser checks and strict lint for iPhone changes (375–430px portrait, landscape and desktop; 21 tests passed). Physical iPhone Safari installation remains a device-side check.
+- [x] Replace sidebar portrait with pink ЯН initials.
+- [ ] Connect the owner's separate Supabase project (secure credential form was declined; waiting for connection).
+- [ ] Public default booking page with atomic slot reservations and Новая заявка status; never expose other clients or finances (waiting for shared storage).
+- [ ] Server-protected /master, changeable PIN, new-request highlights, public-link copy and confirmed demo cleanup (waiting for shared storage).
+- [ ] Local assistant without external AI: simple commands, validated confirmation proposals, correction reminders and free-slot drafts; verify tests and browser flows.
+- [ ] Real master's Instagram/Viber confirmation links (waiting for owner contacts).
+- [ ] Verify public booking from two independent browsers, privacy and master access after shared storage is configured.
