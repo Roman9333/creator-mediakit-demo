@@ -49,6 +49,15 @@ export function CreatorMediaKit() {
   return (
     <div className="min-h-screen bg-[#09090b] text-zinc-100 pb-14">
       <div className="pointer-events-none fixed inset-0 overflow-hidden"><div className={`absolute -top-32 left-1/2 -translate-x-1/2 h-80 w-[520px] rounded-full ${t.glow} blur-[120px] transition-colors duration-500`} /></div>
+            {themeKey === "flora" && (
+        <div className="pointer-events-none fixed inset-0 overflow-hidden select-none opacity-25 text-2xl sm:text-4xl">
+          <span className="absolute top-12 left-6 animate-pulse">🌸</span>
+          <span className="absolute top-36 right-10">🌷</span>
+          <span className="absolute top-1/2 left-4">🌺</span>
+          <span className="absolute bottom-32 right-8 animate-pulse">🌸</span>
+          <span className="absolute bottom-14 left-12">🌿</span>
+        </div>
+      )}
       <input ref={fileRef} type="file" accept="image/*" onChange={handlePhoto} className="hidden" />
 
       <main className="relative mx-auto max-w-2xl px-4 pt-6 sm:pt-10 space-y-4">
