@@ -1,61 +1,91 @@
-import React, { useState } from "react";
-import { Check, MapPin, Eye, TrendingUp, Gift, Share2, Sparkles } from "lucide-react";
-import { CREATOR_INFO, AD_FORMATS, AD_CASES } from "./CreatorData";
+import React, { useState, useRef, useEffect } from "react";
+import { Check, MapPin, Eye, TrendingUp, Share2, Sparkles, SlidersHorizontal, Palette, Camera } from "lucide-react";
+import { CREATOR_INFO, AD_FORMATS, AD_CASES, MEDIATECH_THEMES, ThemeKey } from "./CreatorData";
+import { CreatorCalculator } from "./CreatorCalculator";
+import { CreatorSettings, CreatorProfileState } from "./CreatorSettings";
+
+const DEFAULT_STATE: CreatorProfileState = {
+  name: CREATOR_INFO.name,
+  bio: CREATOR_INFO.bio,
+  location: CREATOR_INFO.location,
+  status: CREATOR_INFO.status,
+  avatar: "",
+  ig: "28.4K",
+  tt: "64.2K",
+  tg: "6.8K",
+  prices: Object.fromEntries(AD_FORMATS.map((f) => [f.id, f.price])),
+};
 
 export function CreatorMediaKit() {
-  const [selected, setSelected] = useState<string[]>(["reels"]);
-  const [barter, setBarter] = useState(false);
-  const [brand, setBrand] = useState("");
-  const [contact, setContact] = useState("");
-  const [brief, setBrief] = useState("");
-  const [sent, setSent] = useState(false);
+  const [themeKey, setThemeKey] = useState<ThemeKey>("cyber");
+  const [editMode, setEditMode] = useState(false);
+  const [data, setData] = useState<CreatorProfileState>(DEFAULT_STATE);
   const [copied, setCopied] = useState(false);
+  const fileRef = useRef<HTMLInputElement>(null);
 
-  const toggle = (id: string) => setSelected((p) => (p.includes(id) ? p.filter((x) => x !== id) : [...p, id]));
-  const chosen = AD_FORMATS.filter((f) => selected.includes(f.id));
-  const raw = chosen.reduce((s, f) => s + f.price, 0);
-  const disc = chosen.length >= 2 ? Math.round(raw * 0.1) : 0;
-  const total = barter ? 0 : raw - disc;
+  useEffect(() => {
+    try {
+      const saved = window.localStorage.getItem("mediakit_demo_v1");
+      if (saved) setData({ ...DEFAULT_STATE, ...JSON.parse(saved) });
+    } catch {}
+  }, []);
 
-  const copyUrl = () => {
-    if (typeof window !== "undefined") {
-      navigator.clipboard?.writeText(window.location.href);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    }
+  const updateData = (next: CreatorProfileState) => {
+    setData(next);
+    try { window.localStorage.setItem("mediakit_demo_v1", JSON.stringify(next)); } catch {}
   };
 
+  const handlePhoto = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => { if (typeof reader.result === "string") updateData({ ...data, avatar: reader.result }); };
+    reader.readAsDataURL(file);
+  };
+
+  const t = MEDIATECH_THEMES[themeKey];
+  const initials = data.name.split(" ").map((w) => w[0]).join("").slice(0, 2).toUpperCase() || "AK";
+
   return (
-    <div className="min-h-screen bg-[#09090b] text-zinc-100 pb-14 selection:bg-violet-500/30">
-      <main className="mx-auto max-w-2xl px-4 pt-6 sm:pt-10 space-y-4">
-        <div className="flex items-center justify-between rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-2.5">
-          <div className="flex items-center gap-2 text-xs text-zinc-300">
-            <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
-            <span>{CREATOR_INFO.status}</span>
+    <div className="min-h-screen bg-[#09090b] text-zinc-100 pb-14">
+      <div className="pointer-events-none fixed inset-0 overflow-hidden"><div className={`absolute -top-32 left-1/2 -translate-x-1/2 h-80 w-[520px] rounded-full ${t.glow} blur-[120px] transition-colors duration-500`} /></div>
+      <input ref={fileRef} type="file" accept="image/*" onChange={handlePhoto} className="hidden" />
+
+      <main className="relative mx-auto max-w-2xl px-4 pt-6 sm:pt-10 space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-2.5">
+          <div className="flex items-center gap-2 text-xs text-zinc-300"><span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" /><span>{data.status}</span></div>
+          <div className="flex flex-wrap items-center gap-1.5">
+            <div className="flex items-center gap-1 rounded-xl border border-white/10 bg-black/40 p-1">
+              <Palette className="h-3.5 w-3.5 text-zinc-400 ml-1" />
+              {(Object.keys(MEDIATECH_THEMES) as ThemeKey[]).map((k) => (
+                <button key={k} type="button" onClick={() => setThemeKey(k)} className={`rounded-lg px-2 py-0.5 text-[11px] font-medium ${themeKey === k ? "bg-white/15 text-white" : "text-zinc-400 hover:text-white"}`}>{MEDIATECH_THEMES[k].label}</button>
+              ))}
+            </div>
+            <button type="button" onClick={() => setEditMode(!editMode)} className={`inline-flex items-center gap-1 rounded-xl border px-2.5 py-1 text-xs font-medium ${editMode ? t.badge : "border-white/10 bg-white/5 text-zinc-300"}`}><SlidersHorizontal className="h-3.5 w-3.5" /><span>Настроить</span></button>
+            <button type="button" onClick={() => { navigator.clipboard?.writeText(window.location.href); setCopied(true); setTimeout(() => setCopied(false), 2000); }} className="inline-flex items-center gap-1 rounded-xl bg-white/5 border border-white/10 px-2.5 py-1 text-xs">{copied ? <Check className="h-3.5 w-3.5 text-emerald-400" /> : <Share2 className="h-3.5 w-3.5" />}</button>
           </div>
-          <button type="button" onClick={copyUrl} className="inline-flex items-center gap-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 px-3 py-1 text-xs font-medium">
-            {copied ? <Check className="h-3.5 w-3.5 text-emerald-400" /> : <Share2 className="h-3.5 w-3.5" />}
-            {copied ? "Скопировано" : "Поделиться"}
-          </button>
         </div>
+
+        {editMode && <CreatorSettings data={data} onChange={updateData} onPickPhoto={() => fileRef.current?.click()} onClose={() => setEditMode(false)} />}
 
         <section className="rounded-3xl border border-white/10 bg-zinc-900/90 p-6 shadow-2xl space-y-5">
           <div className="flex flex-col sm:flex-row sm:items-center gap-5">
-            <div className="h-20 w-20 shrink-0 rounded-2xl bg-gradient-to-tr from-violet-600 via-fuchsia-500 to-amber-400 p-[2px]">
-              <div className="flex h-full w-full items-center justify-center rounded-[14px] bg-zinc-950 text-2xl font-bold">{CREATOR_INFO.initials}</div>
-            </div>
+            <button type="button" onClick={() => fileRef.current?.click()} className={`group relative h-20 w-20 shrink-0 rounded-2xl bg-gradient-to-tr ${t.ring} p-[2px] overflow-hidden`}>
+              {data.avatar ? <img src={data.avatar} alt={data.name} className="h-full w-full rounded-[14px] object-cover" /> : <div className="flex h-full w-full items-center justify-center rounded-[14px] bg-zinc-950 text-2xl font-bold">{initials}</div>}
+              <span className="absolute inset-0 flex items-center justify-center bg-black/60 opacity-0 group-hover:opacity-100 transition text-white"><Camera className="h-5 w-5" /></span>
+            </button>
             <div className="space-y-1.5">
-              <div className="flex flex-wrap items-center gap-2">
-                <h1 className="text-xl sm:text-2xl font-bold">{CREATOR_INFO.name}</h1>
-                <span className="rounded-full bg-violet-500/15 border border-violet-400/30 px-2.5 py-0.5 text-[11px] font-medium text-violet-300">{CREATOR_INFO.badge}</span>
-              </div>
-              <p className="text-sm text-zinc-400">{CREATOR_INFO.bio}</p>
-              <div className="flex items-center gap-1 pt-1 text-xs text-zinc-400"><MapPin className="h-3.5 w-3.5 text-violet-400" /><span>{CREATOR_INFO.location}</span></div>
+              <div className="flex flex-wrap items-center gap-2"><h1 className="text-xl sm:text-2xl font-bold">{data.name}</h1><span className={`rounded-full border px-2.5 py-0.5 text-[11px] font-medium ${t.badge}`}>{CREATOR_INFO.badge}</span></div>
+              <p className="text-sm text-zinc-400">{data.bio}</p>
+              <div className="flex items-center gap-1 pt-1 text-xs text-zinc-400"><MapPin className="h-3.5 w-3.5" /><span>{data.location}</span></div>
             </div>
           </div>
-
           <div className="grid grid-cols-3 gap-2.5">
-            {CREATOR_INFO.socials.map((s) => (
+            {[
+              { name: "Instagram Reels", val: data.ig, color: "text-pink-400" },
+              { name: "TikTok видео", val: data.tt, color: "text-cyan-400" },
+              { name: "Telegram канал", val: data.tg, color: "text-sky-400" },
+            ].map((s) => (
               <a key={s.name} href="#calc" className="rounded-2xl border border-white/10 bg-white/[0.03] hover:bg-white/[0.07] p-3.5 transition">
                 <div className={`text-base sm:text-lg font-bold ${s.color}`}>{s.val}</div>
                 <div className="text-[11px] text-zinc-400 mt-1">{s.name}</div>
@@ -68,18 +98,17 @@ export function CreatorMediaKit() {
           <div className="rounded-3xl border border-white/10 bg-zinc-900/70 p-5 space-y-3">
             <div className="flex items-center justify-between"><span className="text-xs uppercase tracking-wider text-zinc-400">Охваты и ER</span><TrendingUp className="h-4 w-4 text-emerald-400" /></div>
             <div className="grid grid-cols-2 gap-3">
-              <div className="rounded-2xl bg-black/40 border border-white/5 p-3"><div className="flex items-center gap-1 text-xs text-zinc-400"><Eye className="h-3.5 w-3.5 text-violet-400" />Ср. Reels</div><div className="mt-1 text-lg font-bold">18–45K</div></div>
-              <div className="rounded-2xl bg-black/40 border border-white/5 p-3"><div className="flex items-center gap-1 text-xs text-zinc-400"><Sparkles className="h-3.5 w-3.5 text-fuchsia-400" />ER</div><div className="mt-1 text-lg font-bold text-emerald-400">9.4%</div></div>
+              <div className="rounded-2xl bg-black/40 border border-white/5 p-3"><div className="flex items-center gap-1 text-xs text-zinc-400"><Eye className="h-3.5 w-3.5" />Ср. Reels</div><div className="mt-1 text-lg font-bold">18–45K</div></div>
+              <div className="rounded-2xl bg-black/40 border border-white/5 p-3"><div className="flex items-center gap-1 text-xs text-zinc-400"><Sparkles className="h-3.5 w-3.5" />ER</div><div className="mt-1 text-lg font-bold text-emerald-400">9.4%</div></div>
             </div>
             <p className="text-xs text-zinc-400">Живая локальная аудитория без накруток — высокий отклик на обзоры заведений, услуг и брендов.</p>
           </div>
-
           <div className="rounded-3xl border border-white/10 bg-zinc-900/70 p-5 space-y-3">
             <span className="text-xs uppercase tracking-wider text-zinc-400">География и возраст</span>
             {CREATOR_INFO.bars.map((b) => (
               <div key={b.label} className="space-y-1 text-xs">
                 <div className="flex justify-between text-zinc-300"><span>{b.label}</span><span className="font-semibold">{b.pct}</span></div>
-                <div className="h-2 rounded-full bg-white/5 overflow-hidden"><div className={`h-full ${b.color}`} style={{ width: b.pct }} /></div>
+                <div className="h-2 rounded-full bg-white/5 overflow-hidden"><div className={`h-full ${t.bar} transition-all duration-500`} style={{ width: b.pct }} /></div>
               </div>
             ))}
           </div>
@@ -90,7 +119,7 @@ export function CreatorMediaKit() {
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
             {AD_CASES.map((c) => (
               <div key={c.brand} className="rounded-2xl border border-white/10 bg-black/40 p-3.5 space-y-1">
-                <div className="text-[11px] font-medium text-violet-300">{c.format}</div>
+                <div className="text-[11px] font-medium text-zinc-300">{c.format}</div>
                 <div className="text-xs font-semibold">{c.brand}</div>
                 <div className="text-[11px] text-zinc-400">{c.res}</div>
               </div>
@@ -98,57 +127,13 @@ export function CreatorMediaKit() {
           </div>
         </section>
 
-        <section id="calc" className="rounded-3xl border border-violet-500/30 bg-zinc-900/85 p-5 sm:p-6 space-y-4 shadow-xl">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div><h2 className="text-lg font-bold">Калькулятор интеграции</h2><p className="text-xs text-zinc-400">От 2 форматов действует скидка 10%</p></div>
-            <button type="button" onClick={() => setBarter(!barter)} className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-medium ${barter ? "border-amber-400/50 bg-amber-500/15 text-amber-200" : "border-white/10 bg-white/5 text-zinc-300"}`}><Gift className="h-3.5 w-3.5" />{barter ? "Выбран бартер" : "Предложить бартер"}</button>
-          </div>
-
-          <div className="space-y-2">
-            {AD_FORMATS.map((f) => {
-              const active = selected.includes(f.id);
-              return (
-                <button key={f.id} type="button" onClick={() => toggle(f.id)} className={`w-full text-left rounded-2xl border p-4 flex items-center justify-between gap-3 ${active ? "border-violet-500 bg-violet-500/10" : "border-white/10 bg-white/[0.02]"}`}>
-                  <div>
-                    <div className="flex items-center gap-2"><span className="text-sm font-semibold">{f.title}</span>{f.tag && <span className="rounded-md bg-violet-500/20 px-2 py-0.5 text-[10px] font-semibold text-violet-300">{f.tag}</span>}</div>
-                    <p className="text-xs text-zinc-400 mt-0.5">{f.sub}</p>
-                  </div>
-                  <div className="flex items-center gap-3 shrink-0"><span className="text-sm font-bold">{barter ? "Бартер" : `${f.price} BYN`}</span><span className={`flex h-5 w-5 items-center justify-center rounded-md border ${active ? "border-violet-400 bg-violet-500 text-white" : "border-white/20"}`}>{active && <Check className="h-3.5 w-3.5" />}</span></div>
-                </button>
-              );
-            })}
-          </div>
-
-          <div className="rounded-2xl border border-white/10 bg-black/50 p-4 flex items-center justify-between">
-            <div><div className="text-xs text-zinc-400">Выбрано: {chosen.length} {!barter && disc > 0 && <span className="text-emerald-400">(скидка −{disc} BYN)</span>}</div><div className="text-[11px] text-zinc-500 mt-0.5">{barter ? "Бартер от 100 BYN" : "Готовность 2–4 дня"}</div></div>
-            <div className="text-right"><div className="text-[11px] text-zinc-400">Итого</div><div className="text-xl font-extrabold">{barter ? "Бартер" : `${total} BYN`}</div></div>
-          </div>
-
-          {sent ? (
-            <div className="rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-4 text-center space-y-1">
-              <div className="text-sm font-semibold text-emerald-300">Заявка отправлена!</div>
-              <p className="text-xs text-zinc-300">Блогер получил запрос ({barter ? "бартер" : `${total} BYN`}) в Telegram.</p>
-              <button type="button" onClick={() => setSent(false)} className="text-xs text-violet-300 underline">Новый расчёт</button>
-            </div>
-                   ) : (
-            <form onSubmit={(e) => { e.preventDefault(); if (brand.trim() && contact.trim()) setSent(true); }} className="space-y-2.5">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                <input type="text" required value={brand} onChange={(e) => setBrand(e.target.value)} placeholder="Бренд или заведение" className="w-full rounded-xl border border-white/10 bg-white/5 px-3.5 py-2.5 text-sm placeholder:text-zinc-500 focus:border-violet-500 focus:outline-none" />
-                <input type="text" required value={contact} onChange={(e) => setContact(e.target.value)} placeholder="@telegram или телефон" className="w-full rounded-xl border border-white/10 bg-white/5 px-3.5 py-2.5 text-sm placeholder:text-zinc-500 focus:border-violet-500 focus:outline-none" />
-              </div>
-              <textarea rows={2} value={brief} onChange={(e) => setBrief(e.target.value)} placeholder="Коротко о задаче (необязательно)" className="w-full rounded-xl border border-white/10 bg-white/5 px-3.5 py-2.5 text-sm placeholder:text-zinc-500 focus:border-violet-500 focus:outline-none" />
-              <button type="submit" className="w-full rounded-xl bg-gradient-to-r from-violet-600 to-fuchsia-600 py-3 text-sm font-semibold shadow-lg">Отправить запрос на рекламу</button>
-            </form>
-          )}
-        </section>
+        <CreatorCalculator themeKey={themeKey} prices={data.prices} />
 
         <footer className="pt-2 text-center text-xs text-zinc-500">
           Сделано в Бресте ·{" "}
-          <a href="https://roman-web-brest.bolt.host" target="_blank" rel="noreferrer" className="text-zinc-400 hover:text-violet-300 underline">@roman.web.brest</a>
+          <a href="https://bolt.host" target="_blank" rel="noreferrer" className="text-zinc-400 hover:text-white underline">@roman.web.brest</a>
         </footer>
       </main>
     </div>
   );
 }
-
-
