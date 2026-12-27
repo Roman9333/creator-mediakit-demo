@@ -142,7 +142,7 @@ export function CreatorMediaKit() {
           <div>
             Сделано в Бресте ·{" "}
             <a
-              href="https://http://roman-web-brest.bolt.host"
+              href="https://roman-web-brest.bolt.host"
               target="_blank"
               rel="noreferrer"
               className="text-zinc-400 hover:text-white underline underline-offset-4"
