@@ -1,6 +1,6 @@
 export const CREATOR_INFO = {
-  initials: "AK",
-  name: "Артём Ковалёв",
+  initials: "РЖ",
+  name: "Роман Железный",
   badge: "MediaKit 2027",
   bio: "Лайфстайл, обзоры заведений, авто и гаджеты. Снимаю динамичные Reels и TikTok, которые досматривают до конца.",
   location: "Брест · Минск · Вся Беларусь",
