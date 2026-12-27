@@ -36,6 +36,9 @@ export const MEDIATECH_THEMES = {
   cyber: { label: "CyberPunk", ring: "from-yellow-400 via-pink-500 to-cyan-400", badge: "bg-yellow-400/15 border-yellow-400/40 text-yellow-300", bar: "bg-yellow-400", active: "border-yellow-400 bg-yellow-400/10", btn: "from-yellow-400 via-pink-500 to-cyan-400", glow: "bg-yellow-400/15" },
   lime: { label: "Lime", ring: "from-lime-400 via-emerald-400 to-cyan-400", badge: "bg-lime-500/15 border-lime-400/30 text-lime-300", bar: "bg-lime-400", active: "border-lime-400 bg-lime-500/10", btn: "from-lime-500 to-emerald-600", glow: "bg-lime-500/15" },
   gold: { label: "Gold", ring: "from-amber-300 via-yellow-500 to-orange-500", badge: "bg-amber-500/15 border-amber-400/30 text-amber-300", bar: "bg-amber-400", active: "border-amber-400 bg-amber-500/10", btn: "from-amber-500 to-orange-600", glow: "bg-amber-500/15" },
+  rose: { label: "Rose", ring: "from-rose-400 via-pink-400 to-amber-200", badge: "bg-rose-500/15 border-rose-400/30 text-rose-200", bar: "bg-rose-400", active: "border-rose-400 bg-rose-500/10", btn: "from-rose-400 to-pink-500", glow: "bg-rose-500/20" },
+  lavender: { label: "Lavender", ring: "from-purple-300 via-indigo-400 to-pink-300", badge: "bg-purple-400/15 border-purple-300/30 text-purple-200", bar: "bg-purple-400", active: "border-purple-400 bg-purple-400/10", btn: "from-purple-400 to-indigo-400", glow: "bg-purple-400/20" },
+  flora: { label: "Flora 🌸", ring: "from-pink-300 via-rose-400 to-emerald-300", badge: "bg-pink-400/15 border-pink-300/40 text-pink-200", bar: "bg-gradient-to-r from-pink-400 to-emerald-300", active: "border-pink-300 bg-pink-400/10", btn: "from-pink-400 via-rose-400 to-emerald-400", glow: "bg-pink-400/20" },
 };
 
 export type ThemeKey = keyof typeof MEDIATECH_THEMES;
