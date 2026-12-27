@@ -138,9 +138,21 @@ export function CreatorMediaKit() {
 
         <CreatorCalculator themeKey={themeKey} prices={data.prices} />
 
-        <footer className="pt-2 text-center text-xs text-zinc-500">
-          Сделано в Бресте ·{" "}
-          <a href="https://bolt.host" target="_blank" rel="noreferrer" className="text-zinc-400 hover:text-white underline">@roman.web.brest</a>
+               <footer className="pt-4 space-y-2 text-center text-xs text-zinc-500">
+          <div>
+            Сделано в Бресте ·{" "}
+            <a
+              href="https://bolt.host"
+              target="_blank"
+              rel="noreferrer"
+              className="text-zinc-400 hover:text-white underline underline-offset-4"
+            >
+              @roman.web.brest
+            </a>
+          </div>
+          <p className="max-w-lg mx-auto text-[11px] leading-relaxed text-zinc-600">
+            Демонстрационный проект (образец интерфейса и калькулятора). Указанные показатели, цены и кейсы носят ознакомительный характер и не являются рекламой или публичной офертой (ст. 407 ГК РБ).
+          </p>
         </footer>
       </main>
     </div>
