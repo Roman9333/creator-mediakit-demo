@@ -62,18 +62,30 @@ export function CreatorMediaKit() {
       )}
       <input ref={fileRef} type="file" accept="image/*" onChange={handlePhoto} className="hidden" />
 
-      <main className="relative mx-auto max-w-2xl px-4 pt-6 sm:pt-10 space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-2.5">
-          <div className="flex items-center gap-2 text-xs text-zinc-300"><span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" /><span>{data.status}</span></div>
-          <div className="flex flex-wrap items-center gap-1.5">
-            <div className="flex items-center gap-1 rounded-xl border border-white/10 bg-black/40 p-1">
-              <Palette className="h-3.5 w-3.5 text-zinc-400 ml-1" />
-              {(Object.keys(MEDIATECH_THEMES) as ThemeKey[]).map((k) => (
-                <button key={k} type="button" onClick={() => setThemeKey(k)} className={`rounded-lg px-2 py-0.5 text-[11px] font-medium ${themeKey === k ? "bg-white/15 text-white" : "text-zinc-400 hover:text-white"}`}>{MEDIATECH_THEMES[k].label}</button>
-              ))}
+           <main className="relative mx-auto max-w-2xl px-4 pt-6 sm:pt-10 space-y-4">
+        <div className="flex flex-col gap-2.5 rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3">
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex items-center gap-2 text-xs text-zinc-300">
+              <span className="h-2 w-2 shrink-0 rounded-full bg-emerald-400 animate-pulse" />
+              <span>{data.status}</span>
             </div>
-            <button type="button" onClick={() => setEditMode(!editMode)} className={`inline-flex items-center gap-1 rounded-xl border px-2.5 py-1 text-xs font-medium ${editMode ? t.badge : "border-white/10 bg-white/5 text-zinc-300"}`}><SlidersHorizontal className="h-3.5 w-3.5" /><span>Настроить</span></button>
-            <button type="button" onClick={() => { navigator.clipboard?.writeText(window.location.href); setCopied(true); setTimeout(() => setCopied(false), 2000); }} className="inline-flex items-center gap-1 rounded-xl bg-white/5 border border-white/10 px-2.5 py-1 text-xs">{copied ? <Check className="h-3.5 w-3.5 text-emerald-400" /> : <Share2 className="h-3.5 w-3.5" />}</button>
+            <div className="flex items-center gap-1.5 shrink-0">
+              <button type="button" onClick={() => setEditMode(!editMode)} className={`inline-flex items-center gap-1 rounded-xl border px-2.5 py-1 text-xs font-medium ${editMode ? t.badge : "border-white/10 bg-white/5 text-zinc-300"}`}>
+                <SlidersHorizontal className="h-3.5 w-3.5" /><span>Настроить</span>
+              </button>
+              <button type="button" onClick={() => { navigator.clipboard?.writeText(window.location.href); setCopied(true); setTimeout(() => setCopied(false), 2000); }} className="inline-flex items-center gap-1 rounded-xl bg-white/5 border border-white/10 px-2.5 py-1 text-xs">
+                {copied ? <Check className="h-3.5 w-3.5 text-emerald-400" /> : <Share2 className="h-3.5 w-3.5" />}
+              </button>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-1.5 rounded-xl border border-white/10 bg-black/40 p-1.5">
+            <Palette className="h-3.5 w-3.5 text-zinc-400 mx-1" />
+            {(Object.keys(MEDIATECH_THEMES) as ThemeKey[]).map((k) => (
+              <button key={k} type="button" onClick={() => setThemeKey(k)} className={`rounded-lg px-2 py-1 text-[11px] font-medium transition ${themeKey === k ? "bg-white/15 text-white" : "text-zinc-400 hover:text-white"}`}>
+                {MEDIATECH_THEMES[k].label}
+              </button>
+            ))}
           </div>
         </div>
 
