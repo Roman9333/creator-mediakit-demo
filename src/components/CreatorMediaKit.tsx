@@ -135,10 +135,17 @@ export function CreatorMediaKit() {
             ))}
           </div>
         </section>
-
+                {data.officialRb && (
+          <div className="rounded-2xl border border-emerald-500/25 bg-emerald-500/10 px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs text-emerald-200">
+            <span>Работаю официально в РБ · НПД / ИП · Реестр МАРТ · чек и договор</span>
+            <span className="shrink-0 rounded-md bg-emerald-500/20 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-300">
+              {data.unp || "РБ · Легально"}
+            </span>
+          </div>
+        )}
         <CreatorCalculator themeKey={themeKey} prices={data.prices} />
 
-               <footer className="pt-4 space-y-2 text-center text-xs text-zinc-500">
+        <footer className="pt-4 space-y-2 text-center text-xs text-zinc-500">
           <div>
             Сделано в Бресте ·{" "}
             <a
